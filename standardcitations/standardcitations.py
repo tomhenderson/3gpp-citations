@@ -154,7 +154,13 @@ def get_entry(row, xelatex=True):
     if row[0].hyperlink is not None:
         # entry['url'] = row[0].hyperlink.target
 
-        page = requests.get(row[0].hyperlink.target)
+        page = requests.get(
+            row[0].hyperlink.target,
+            headers={'User-Agent': (
+                'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) '
+                'AppleWebKit/537.36 (KHTML, like Gecko) '
+                'Chrome/120.0.0.0 Safari/537.36')},
+            timeout=30)
         tree = html.fromstring(page.content)
 
         # It is enough to go through the first two (latest two) releases.
