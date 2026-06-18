@@ -213,7 +213,7 @@ def main(args):
 
     # Iterate over the rows in the Excel-sheet but skip the header.
     for row in tqdm(
-            worksheet.iter_rows(row_offset=1),
+            worksheet.iter_rows(min_row=2),
             total=worksheet.max_row - 1):
 
         entry = get_entry(row, args.xelatex)
