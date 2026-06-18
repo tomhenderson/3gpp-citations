@@ -19,7 +19,7 @@ To also install test dependencies run
 1. Go to the [3GPP Portal](https://portal.3gpp.org/#55936-specifications)
 1. Generate the list of specifications you want.
 1. Download to Excel and save file
-1. Run `python 3gpp-citations.py -i exported.xlsx -o 3gpp.bib`
+1. Run `3gpp-citations -i exported.xlsx -o 3gpp.bib`
 1. Use in LaTeX.
 
 *Optionally* use the provided `3gpp.bib` directly.
@@ -29,6 +29,7 @@ To also install test dependencies run
 * The output `bibtex` class is set to `@techreport`.
 * If you add the option `--xelatex`, break-symbols `\-` will be used in url-fields.
 * The version and date are read from 3gpp.org, but it is slow so it takes a while to parse the list. If you find an easy solution to this, let me know.
+* Version and date are scraped from the 3GPP Portal, which returns an empty page to default HTTP clients; the tool sends a browser `User-Agent` to retrieve the real content.
 
 ## Example output
 
