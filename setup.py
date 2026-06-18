@@ -7,8 +7,8 @@ TESTS_REQUIRE = [
     'pytest-cov==2.6.1',
     'pytest-flakes==4.0.0',
     'pytest-pep8==1.0.6',
-    'pytest-pylint==0.14.',
-    'validators==0.12.',
+    'pytest-pylint==0.14.0',
+    'validators==0.12.0',
     'twine==1.12.1'
 ]
 
